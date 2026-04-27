@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.service-section {
+  padding: 10px 0;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.service-top-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 50px;
+}
+
+.service-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(79, 70, 229, 0.08);
+  color: #4f46e5;
+  border-radius: 50px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 15px;
+}
+
+.service-title-main {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #0a1d37;
+  line-height: 1.1;
+  margin-bottom: 15px;
+  letter-spacing: -0.02em;
+}
+
+.service-gradient-text {
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.service-intro {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  color: #4b5563;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* Marquee Styles */
+.service-marquee-container {
+  width: 100%;
+  overflow: hidden;
+  padding: 40px 0;
+  position: relative;
+}
+
+.service-marquee-container::before,
+.service-marquee-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.service-marquee-container::before {
+  left: 0;
+  background: linear-gradient(to right, #ffffff, transparent);
+}
+
+.service-marquee-container::after {
+  right: 0;
+  background: linear-gradient(to left, #ffffff, transparent);
+}
+
+.service-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 30px;
+  animation: service-marquee-scroll 60s linear infinite;
+}
+
+.service-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes service-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.service-modern-card {
+  position: relative;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  width: 280px; /* Smaller width */
+  height: 200px; /* Even smaller height after removing buttons */
+  z-index: 1;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+}
+
+.service-modern-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--service-theme);
+  box-shadow: 0 20px 40px -10px rgba(10, 29, 55, 0.1);
+}
+
+.service-card-num {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.03);
+  line-height: 1;
+  transition: all 0.5s ease;
+}
+
+.service-modern-card:hover .service-card-num {
+  color: color-mix(in srgb, var(--service-theme) 8%, transparent);
+}
+
+.service-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.service-title-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.service-icon-container {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.service-icon-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #f8fafc;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--service-theme);
+  z-index: 2;
+  transition: all 0.5s ease;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.service-modern-card:hover .service-icon-inner {
+  background: var(--service-theme);
+  color: #ffffff;
+}
+
+.service-icon-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: var(--service-theme);
+  filter: blur(15px);
+  opacity: 0;
+  transition: all 0.5s ease;
+  z-index: 1;
+}
+
+.service-modern-card:hover .service-icon-glow {
+  opacity: 0.3;
+}
+
+.service-card-tag {
+  display: inline-block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--service-theme);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0px;
+  line-height: 1;
+}
+
+.service-card-heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0a1d37;
+  margin-top: 2px;
+  margin-bottom: 0px;
+  line-height: 1.1;
+}
+
+.service-card-para {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.8rem;
+  color: #4b5563;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+.service-card-action {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.service-explore-btn {
+  background: #0a1d37;
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.service-contact-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a1d37;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.service-contact-btn:hover {
+  background: #0a1d37;
+  color: #ffffff;
+  transform: rotate(15deg);
+}
+
+.service-modern-card:hover .service-explore-btn {
+  background: var(--service-theme);
+}
+
+.service-card-border {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  background: var(--service-theme);
+  border-radius: 10px 10px 0 0;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: all 0.4s ease;
+}
+
+.service-modern-card:hover .service-card-border {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .service-title-main {
+    font-size: 2rem;
+  }
+  
+  .service-modern-card {
+    width: 240px;
+    height: 220px;
+    padding: 15px;
+  }
+}
