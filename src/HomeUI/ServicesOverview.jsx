@@ -3,171 +3,142 @@ import {
   GraduationCap,
   BookOpen,
   PlaneTakeoff,
-  ShieldCheck,
-  ArrowRight,
-  Phone,
   Award,
   Languages,
-  Home,
   Coins,
   MessagesSquare,
-  Network
+  Home,
+  Network,
+  ShieldCheck,
 } from "lucide-react";
 import "../Homestyle/ServicesOverview.css";
 
 const ServicesOverview = () => {
   const services = [
-    // ... existing services (I'll keep them but I need to make sure the JSX is updated)
     {
       id: "01",
-      icon: <GraduationCap size={24} />,
-      title: "Career Counseling",
-      description: "Expert guidance to map your professional future with personalized career assessments and goal-setting strategies.",
-      color: "#4f46e5",
-      tag: "Foundation"
+      icon: <GraduationCap size={20} />,
+      title: "Career Counselling",
+      description: "Masters Visa provides free career counseling to help individuals navigate their career paths, aiding in selecting the ideal course and institute.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s1.png"
     },
     {
       id: "02",
-      icon: <BookOpen size={24} />,
-      title: "University Match",
-      description: "Strategic matching with global universities that align with your academic profile and personal aspirations.",
-      color: "#10b981",
-      tag: "Academics"
+      icon: <PlaneTakeoff size={20} />,
+      title: "Visa Excellence",
+      description: "Comprehensive visa documentation and expert mock interview sessions to ensure your smooth transition to international education.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s2.png"
     },
     {
       id: "03",
-      icon: <PlaneTakeoff size={24} />,
-      title: "Visa Excellence",
-      description: "End-to-end documentation support and rigorous mock interviews to ensure a high visa success rate.",
-      color: "#f59e0b",
-      tag: "Logistics"
+      icon: <BookOpen size={20} />,
+      title: "University Match",
+      description: "Strategic matching with top global universities that align with your academic profile, budget, and future career goals.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s3.png"
     },
     {
       id: "04",
-      icon: <Award size={24} />,
+      icon: <Award size={20} />,
       title: "Scholarship Guide",
-      description: "Identify and apply for prestigious international scholarships to make your global education more affordable.",
-      color: "#8b5cf6",
-      tag: "Funding"
+      description: "Helping you identify and apply for fully-funded and partial scholarships to make your global dreams more affordable.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s1.png"
     },
     {
       id: "05",
-      icon: <Languages size={24} />,
+      icon: <Languages size={20} />,
       title: "Test Preparation",
-      description: "Comprehensive coaching for IELTS, PTE, and TOEFL with proven strategies to achieve your target scores.",
-      color: "#ec4899",
-      tag: "Coaching"
+      description: "Expert coaching for IELTS, PTE, and TOEFL with personalized strategies to help you achieve your desired band scores.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s2.png"
     },
     {
       id: "06",
-      icon: <Coins size={24} />,
+      icon: <Coins size={20} />,
       title: "Loan Assistance",
-      description: "Hassle-free guidance on securing educational loans from leading banks with competitive interest rates.",
-      color: "#06b6d4",
-      tag: "Financials"
+      description: "End-to-end support for educational loans through our partner banks with competitive interest rates and quick processing.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s3.png"
     },
     {
       id: "07",
-      icon: <MessagesSquare size={24} />,
+      icon: <MessagesSquare size={20} />,
       title: "Interview Prep",
-      description: "Personalized mock interview sessions to build confidence for university and embassy interactions.",
-      color: "#f97316",
-      tag: "Training"
+      description: "Specialized training for university panel interviews and embassy interactions to build your confidence and success rate.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s1.png"
     },
     {
       id: "08",
-      icon: <Home size={24} />,
+      icon: <Home size={20} />,
       title: "Post-Arrival",
-      description: "Dedicated support for finding accommodation, airport pickup, and settling into your new home.",
-      color: "#10b981",
-      tag: "Support"
+      description: "Stay worry-free with our post-arrival services including airport pickup, accommodation assistance, and local orientation.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s2.png"
     },
     {
       id: "09",
-      icon: <Network size={24} />,
+      icon: <Network size={20} />,
       title: "Alumni Network",
-      description: "Connect with our global network of successful alumni for mentorship and career insights.",
-      color: "#6366f1",
-      tag: "Community"
+      description: "Join a global community of our successful alumni to get first-hand insights and networking opportunities abroad.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s3.png"
     },
     {
       id: "10",
-      icon: <ShieldCheck size={24} />,
-      title: "Health Insurance",
-      description: "Simplified assistance in securing mandatory international student health insurance coverage.",
-      color: "#ef4444",
-      tag: "Safety"
+      icon: <ShieldCheck size={20} />,
+      title: "PR & Immigration",
+      description: "Expert guidance on permanent residency pathways and work permits for various countries post your education completion.",
+      color: "#8FB8D9",
+      btnColor: "#0A4D9A",
+      image: "/s1.png"
     }
+,
   ];
 
   return (
     <section className="service-section">
-      <div className="service-top-header reveal">
-        <h2 className="service-title-main">Unlocking Your <span className="service-gradient-text">Global Potential</span></h2>
+      <div className="service-top-header">
+        <h2 className="service-title-main">
+          Unlocking Your{" "}
+          <span className="service-gradient-text">Global Potential</span>
+        </h2>
       </div>
 
       <div className="service-marquee-container">
         <div className="service-marquee-track">
-          {/* First set of cards */}
-          {services.map((service, index) => (
-            <div 
-              key={`${service.id}-1`} 
-              className="service-modern-card"
-              style={{ "--service-theme": service.color }}
+          {/* Loop twice for seamless marquee */}
+          {[...services, ...services].map((service, index) => (
+            <div
+              key={`${service.id}-${index}`}
+              className="premium-service-card"
             >
-              <div className="service-card-num">{service.id}</div>
-              
-              <div className="service-card-header">
-                <div className="service-icon-container">
-                  <div className="service-icon-inner">
-                    {service.icon}
-                  </div>
-                  <div className="service-icon-glow"></div>
-                </div>
-
-                <div className="service-title-group">
-                  <span className="service-card-tag">{service.tag}</span>
-                  <h3 className="service-card-heading">{service.title}</h3>
-                </div>
+              <div className="card-image-area">
+                <img
+                  src="https://images.unsplash.com/photo-1523240715632-d984bc4b99d1?q=80&w=1470&auto=format&fit=crop"
+                  alt="Student"
+                  className="student-img"
+                />
+                <div className="floating-service-icon">{service.icon}</div>
               </div>
 
-              <div className="service-card-body">
-                <p className="service-card-para">{service.description}</p>
+              <div className="card-content-area">
+                <h3 className="card-service-title">{service.title}</h3>
+                <p className="card-service-desc">{service.description}</p>
+                <button className="card-read-more">Read More</button>
               </div>
-
-
-              <div className="service-card-border"></div>
-            </div>
-          ))}
-          {/* Duplicate set for seamless loop */}
-          {services.map((service, index) => (
-            <div 
-              key={`${service.id}-2`} 
-              className="service-modern-card"
-              style={{ "--service-theme": service.color }}
-            >
-              <div className="service-card-num">{service.id}</div>
-              
-              <div className="service-card-header">
-                <div className="service-icon-container">
-                  <div className="service-icon-inner">
-                    {service.icon}
-                  </div>
-                  <div className="service-icon-glow"></div>
-                </div>
-
-                <div className="service-title-group">
-                  <span className="service-card-tag">{service.tag}</span>
-                  <h3 className="service-card-heading">{service.title}</h3>
-                </div>
-              </div>
-
-              <div className="service-card-body">
-                <p className="service-card-para">{service.description}</p>
-              </div>
-
-
-              <div className="service-card-border"></div>
             </div>
           ))}
         </div>

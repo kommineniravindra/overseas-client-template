@@ -13,7 +13,7 @@ function Home() {
         <Stats />
       </div>
       <Welcome/>
-      {/* <ServicesOverview /> */}
+      <ServicesOverview />
       <Destinations />
     </>
   )
