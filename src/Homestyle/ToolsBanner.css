@@ -1,0 +1,132 @@
+.tb-section {
+  padding: 68px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8fd 100%);
+  font-family: "Poppins", sans-serif;
+}
+
+.tb-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.tb-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 38px;
+}
+
+.tb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff3e8;
+  color: #f46d0a;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.tb-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 800;
+  color: #07224d;
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.tb-title span {
+  background: linear-gradient(90deg, #f46d0a 0%, #ff8a1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tb-subtitle {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #546985;
+  margin: 0;
+}
+
+.tb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.tb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1.5px solid #e1ebf6;
+  border-top: 4px solid var(--tb-color, #0a3e97);
+  box-shadow: 0 12px 30px rgba(7, 34, 77, 0.06);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.tb-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 42px rgba(7, 34, 77, 0.12);
+  border-color: var(--tb-color, #0a3e97);
+}
+
+.tb-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tb-color, #0a3e97) 11%, #ffffff);
+  color: var(--tb-color, #0a3e97);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.tb-card h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: #07224d;
+  margin: 0 0 10px;
+}
+
+.tb-card p {
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: #546985;
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.tb-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--tb-color, #0a3e97);
+  transition: gap 0.2s ease;
+}
+
+.tb-card:hover .tb-card-cta {
+  gap: 11px;
+}
+
+@media (max-width: 900px) {
+  .tb-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-section {
+    padding: 52px 18px;
+  }
+}

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@500;600;700&display=swap');
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -37,28 +39,35 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  padding: 20px 25px;
-  background: rgba(255, 255, 255, 0.95);
+  padding: 18px 24px;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 14px;
+  border: 1px solid rgba(10, 38, 71, 0.06);
+  border-top: 3px solid var(--item-color);
   transition: all 0.3s ease;
-  min-width: 180px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  min-width: 215px;
+  box-shadow: 0 10px 26px rgba(7, 34, 77, 0.1);
 }
 
 .stat-card:hover {
-  transform: scale(1.05);
+  transform: translateY(-5px);
   background: #ffffff;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  border-color: var(--item-color);
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--item-color) 22%, rgba(7, 34, 77, 0.12));
+  border-color: color-mix(in srgb, var(--item-color) 45%, transparent);
+  border-top-color: var(--item-color);
 }
 
 .stat-icon-box {
-  width: 60px;
-  height: 60px;
-  background: color-mix(in srgb, var(--item-color) 15%, transparent);
-  border-radius: 12px;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--item-color) 16%, #ffffff),
+    color-mix(in srgb, var(--item-color-end) 12%, #ffffff)
+  );
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,8 +77,9 @@
 }
 
 .stat-card:hover .stat-icon-box {
-  background: var(--item-color);
+  background: linear-gradient(135deg, var(--item-color), var(--item-color-end));
   color: #ffffff;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--item-color) 32%, transparent);
 }
 
 .stat-content {
@@ -78,21 +88,27 @@
 }
 
 .stat-number {
-  font-size: 1.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.38rem;
   font-weight: 800;
-  color: #0a1d37;
-  line-height: 1;
+  letter-spacing: -0.4px;
+  background: linear-gradient(135deg, var(--item-color) 0%, var(--item-color-end) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.15;
+  white-space: nowrap;
   margin: 0;
 }
 
 .stat-desc {
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: #4b5563;
-  opacity: 0.8;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #243b5e;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin: 2px 0 0 0;
+  letter-spacing: 0.65px;
+  margin: 3px 0 0 0;
 }
 
 @media (max-width: 640px) {

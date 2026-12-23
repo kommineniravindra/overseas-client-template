@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 .dest-section {
-  padding: 5px 0;
+  padding: 64px 20px;
   background: #ffffff;
   position: relative;
   overflow: hidden;
@@ -49,8 +49,8 @@
 
 .dest-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
   position: relative;
   z-index: 1;
 }

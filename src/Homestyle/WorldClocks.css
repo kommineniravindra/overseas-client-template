@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+.wclock-section,
+.wclock-section * {
+  box-sizing: border-box;
+}
+
+.wclock-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wclock-section {
+  padding: 10px 24px 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+  position: relative;
+}
+
+.wclock-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.wclock-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.wclock-title {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  color: #07224d;
+  letter-spacing: -0.6px;
+}
+
+.wclock-title-accent {
+  background: linear-gradient(90deg, #f15800 0%, #ff8a1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 5x2 Gallery Grid */
+.wclock-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.wclock-card {
+  background: transparent;
+  border-radius: 0;
+  padding: 6px 4px;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.28s ease;
+}
+
+.wclock-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Physical Wooden Dial Shadow */
+.wclock-dial-wrap {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 10px 16px rgba(7, 34, 77, 0.26));
+  transition: transform 0.3s ease;
+}
+
+.wclock-card:hover .wclock-dial-wrap {
+  transform: scale(1.04);
+}
+
+.wclock-dial {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Classic Dial Details Harmonized with Home Page Palette */
+.wclock-chapter-ring {
+  stroke: rgba(10, 62, 151, 0.18);
+  stroke-width: 0.7;
+}
+
+.wclock-tick {
+  stroke: #5b7699;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.wclock-tick-major {
+  stroke: #07224d;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.wclock-numeral {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: #07224d;
+}
+
+.wclock-hand-hour {
+  stroke: #07224d;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.wclock-hand-minute {
+  stroke: #0a3e97;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.wclock-hand-second {
+  stroke: #f46d0a;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.wclock-second-tail {
+  fill: #f46d0a;
+}
+
+/* Light Sky-Blue & Warm Accent Nameplate Plaque */
+.wclock-plaque {
+  width: 100%;
+  max-width: 185px;
+  padding: 6px 8px 6px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f3f7fe 0%, #e6f0fc 100%);
+  border: 1.2px solid #c9dbf2;
+  box-shadow:
+    0 5px 14px rgba(7, 34, 77, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.wclock-card.is-local .wclock-plaque {
+  background: linear-gradient(135deg, #fff8f0 0%, #ffeedb 100%);
+  border-color: #f46d0a;
+  box-shadow:
+    0 6px 16px rgba(244, 109, 10, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.wclock-plaque-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.wclock-country {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #07224d;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.wclock-digital-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.wclock-period-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.wclock-period-icon.is-sun {
+  color: #d97706;
+}
+
+.wclock-period-icon.is-moon {
+  color: #4f46e5;
+}
+
+.wclock-digital {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0a3e97;
+  letter-spacing: 0.2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.wclock-digital span {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #f46d0a;
+}
+
+.wclock-date {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.56rem;
+  font-weight: 500;
+  color: #4b6385;
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .wclock-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .wclock-section {
+    padding: 44px 16px 32px;
+  }
+
+  .wclock-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .wclock-dial-wrap {
+    width: 118px;
+    height: 118px;
+  }
+}

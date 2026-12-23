@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap');
+
+.fmap-section,
+.fmap-section * {
+  box-sizing: border-box;
+}
+
+.fmap-section {
+  position: relative;
+  padding: 52px 24px 60px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.fmap-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Minimal Filter Pills */
+.fmap-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.fmap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid #dde6f2;
+  background: #f8fbff;
+  color: #1e3a5f;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fmap-pill:hover {
+  border-color: rgba(10, 62, 151, 0.35);
+  background: #eef4fc;
+  color: #07224d;
+}
+
+.fmap-pill-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--loc-color, #07224d);
+  flex-shrink: 0;
+}
+
+.fmap-pill.is-active {
+  background: var(--loc-color, #07224d);
+  border-color: var(--loc-color, #07224d);
+  color: #ffffff;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--loc-color, #07224d) 35%, transparent);
+}
+
+.fmap-pill.is-active .fmap-pill-swatch {
+  background: #ffffff;
+}
+
+/* Clean Minimal Map Stage */
+.fmap-stage {
+  border-radius: 26px;
+  border: 1px solid #e6edf7;
+  box-shadow: 0 18px 48px rgba(7, 34, 77, 0.06);
+  overflow: hidden;
+  background: #f8fbff;
+}
+
+.fmap-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Clean Executive Monochrome Land Palette */
+.fmap-base-land {
+  fill: #e3ebf5;
+  stroke: #ffffff;
+  stroke-width: 0.7;
+}
+
+.fmap-dest-land {
+  fill: #d4e2f3;
+  stroke: #ffffff;
+  stroke-width: 0.8;
+  cursor: pointer;
+  transition: fill 0.28s ease, stroke 0.28s ease;
+}
+
+.fmap-dest-land.is-lit {
+  fill: var(--loc-tint, #bdd4f5);
+  stroke: var(--loc-color, #6098e6);
+  stroke-width: 0.9;
+}
+
+.fmap-dest-land.is-focused {
+  fill: color-mix(in srgb, var(--loc-color, #f46d0a) 38%, #ffffff);
+  stroke: var(--loc-color, #f46d0a);
+  stroke-width: 1.4;
+}
+
+.fmap-dest-land:hover {
+  fill: color-mix(in srgb, var(--loc-color, #f46d0a) 42%, #ffffff);
+  stroke: var(--loc-color, #f46d0a);
+}
+
+.fmap-india-land {
+  fill: #f46d0a;
+  stroke: #ffffff;
+  stroke-width: 1.4;
+}
+
+/* Flowing Airline Arcs */
+@keyframes fmapDashFlow {
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fmap-route-group {
+  transition: opacity 0.28s ease;
+}
+
+.fmap-route-group.is-dimmed {
+  opacity: 0.12;
+}
+
+.fmap-route-dash {
+  animation: fmapDashFlow 1.25s linear infinite;
+}
+
+.fmap-city-dot {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+/* Clean Floating Country Label Pills */
+.fmap-pill-node {
+  cursor: pointer;
+  transition: opacity 0.28s ease;
+}
+
+.fmap-pill-node.is-dimmed {
+  opacity: 0.25;
+}
+
+.fmap-svg-pill-bg {
+  fill: #ffffff;
+  stroke: #dce6f3;
+  stroke-width: 1;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.fmap-svg-pill-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 9.8px;
+  font-weight: 600;
+  fill: #07224d;
+  transition: fill 0.2s ease;
+}
+
+.fmap-pill-node:hover .fmap-svg-pill-bg,
+.fmap-pill-node.is-focused .fmap-svg-pill-bg {
+  fill: var(--loc-color, #f46d0a);
+  stroke: var(--loc-color, #f46d0a);
+}
+
+.fmap-pill-node:hover .fmap-svg-pill-text,
+.fmap-pill-node.is-focused .fmap-svg-pill-text {
+  fill: #ffffff;
+}
+
+/* Origin Pulse Beacon */
+@keyframes fmapPulseRing {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.fmap-origin-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fmapPulseRing 2.3s ease-out infinite;
+}
+
+.fmap-origin-ring.is-outer {
+  animation-delay: 1s;
+}
+
+.fmap-origin-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  fill: #ffd400;
+  letter-spacing: 0.9px;
+}
+
+@media (max-width: 768px) {
+  .fmap-section {
+    padding: 36px 14px 44px;
+  }
+
+  .fmap-stage {
+    border-radius: 16px;
+  }
+
+  .fmap-pill {
+    font-size: 0.74rem;
+    padding: 6px 12px;
+  }
+}
+
+/* Floating Explore Country Guide Chip when a route is selected */
+.fmap-stage {
+  position: relative;
+}
+
+.fmap-explore-chip {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--loc-color, #07224d);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 26px rgba(7, 34, 77, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.fmap-explore-chip:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 16px 30px rgba(7, 34, 77, 0.32);
+}

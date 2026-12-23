@@ -1,0 +1,120 @@
+.nf-page {
+  margin-top: 100px;
+  min-height: calc(100vh - 220px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  background: linear-gradient(135deg, #f4f8fd 0%, #fff7f0 100%);
+  font-family: "Poppins", sans-serif;
+}
+
+.nf-card {
+  max-width: 560px;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e1ebf6;
+  border-radius: 26px;
+  padding: 46px 36px;
+  text-align: center;
+  box-shadow: 0 22px 50px rgba(7, 34, 77, 0.08);
+}
+
+.nf-code {
+  display: inline-block;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(58px, 10vw, 92px);
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(135deg, #07224d 0%, #0a3e97 50%, #f46d0a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+}
+
+.nf-card h1 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #07224d;
+  margin: 0 0 12px;
+}
+
+.nf-card p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #546985;
+  margin: 0 0 28px;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nf-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f46d0a 0%, #ff8a1f 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 22px rgba(244, 109, 10, 0.28);
+  transition: transform 0.2s ease;
+}
+
+.nf-btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.nf-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd8ea;
+  background: #ffffff;
+  color: #07224d;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.nf-btn-outline:hover {
+  border-color: #0a3e97;
+  color: #0a3e97;
+}
+
+.nf-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #eef4fc;
+  color: #07224d;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nf-page {
+    margin-top: 70px;
+  }
+
+  .nf-card {
+    padding: 34px 22px;
+  }
+}

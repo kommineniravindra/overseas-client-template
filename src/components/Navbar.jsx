@@ -1,13 +1,95 @@
-import React, { useState, useEffect } from "react";
-import { Phone, Mail, MapPin, Menu, X, ChevronDown } from "lucide-react";
+import { useState, useEffect } from "react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Menu,
+  X,
+  ChevronDown,
+  Send,
+  GraduationCap,
+  Briefcase,
+  ShieldCheck,
+  BookOpenCheck,
+  MessageSquareHeart,
+  Award,
+  Landmark,
+  PlaneTakeoff,
+} from "lucide-react";
+
+const SERVICE_MENU_ITEMS = [
+  {
+    title: "Student Visa",
+    subtitle: "Admissions & study visas",
+    path: "/services/student-visa",
+    icon: GraduationCap,
+    color: "#0a3e97",
+  },
+  {
+    title: "Work Permit",
+    subtitle: "Global career pathways",
+    path: "/services/work-permit",
+    icon: Briefcase,
+    color: "#0d9488",
+  },
+  {
+    title: "PR Consultancy",
+    subtitle: "Permanent residency help",
+    path: "/services/pr-consultancy",
+    icon: ShieldCheck,
+    color: "#4f46e5",
+  },
+  {
+    title: "IELTS Coaching",
+    subtitle: "Test prep & band scores",
+    path: "/services/ielts-coaching",
+    icon: BookOpenCheck,
+    color: "#f46d0a",
+  },
+  {
+    title: "Career Counselling",
+    subtitle: "Free course & path advice",
+    path: "/services/career-counselling",
+    icon: MessageSquareHeart,
+    color: "#e11d48",
+  },
+  {
+    title: "Scholarship Guide",
+    subtitle: "Merit & funding options",
+    path: "/services/scholarship-guide",
+    icon: Award,
+    color: "#d97706",
+  },
+  {
+    title: "Loan Assistance",
+    subtitle: "Education loan checklists",
+    path: "/services/loan-assistance",
+    icon: Landmark,
+    color: "#0284c7",
+  },
+  {
+    title: "Post-Arrival Support",
+    subtitle: "Stay & travel orientation",
+    path: "/services/post-arrival-support",
+    icon: PlaneTakeoff,
+    color: "#7c3aed",
+  },
+];
 
 import "../css/Navbar.css";
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  const isHomeActive = pathname === "/" || pathname === "/home";
+  const isServicesActive = pathname.startsWith("/services");
+  const isToolsActive = pathname.startsWith("/tools");
+  const isAboutActive = pathname.startsWith("/about");
+  const isContactActive = pathname.startsWith("/contact");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,16 +111,16 @@ const Navbar = () => {
           <div className="navbar-marquee-content">
             {/* Group 1 */}
             <div className="navbar-marquee-item">
-              <Phone size={14} /> <span>+1 (800) 123-4567</span>
+              <Phone size={14} /> <span>9642018657, 9866289853</span>
             </div>
             <div className="navbar-marquee-item">
-              <MapPin size={14} /> <span>Global Plaza, Suite 400, NY</span>
+              <MapPin size={14} /> <span>Macherla, Palnadu Dist, Andhra Pradesh 522426</span>
             </div>
             <div className="navbar-marquee-item">
-              <Mail size={14} /> <span>info@globaloverseas.com</span>
+              <Mail size={14} /> <span>itstimetoflyoverseas02@gmail.com</span>
             </div>
             <div className="navbar-marquee-item navbar-offer">
-              <span>🔥 Special Offer: 20% Off on Student Visa Processing!</span>
+              <span>🔥 Zero Processing Fee</span>
             </div>
             <div className="navbar-marquee-item">
               <div className="navbar-social-links">
@@ -100,16 +182,16 @@ const Navbar = () => {
 
             {/* Group 2 (Duplicate for seamless loop) */}
             <div className="navbar-marquee-item">
-              <Phone size={14} /> <span>+1 (800) 123-4567</span>
+              <Phone size={14} /> <span>9642018657, 9866289853</span>
             </div>
             <div className="navbar-marquee-item">
-              <MapPin size={14} /> <span>Global Plaza, Suite 400, NY</span>
+              <MapPin size={14} /> <span>Macherla, Palnadu Dist, Andhra Pradesh 522426</span>
             </div>
             <div className="navbar-marquee-item">
-              <Mail size={14} /> <span>info@globaloverseas.com</span>
+              <Mail size={14} /> <span>itstimetoflyoverseas02@gmail.com</span>
             </div>
             <div className="navbar-marquee-item navbar-offer">
-              <span>🔥 Special Offer: 20% Off on Student Visa Processing!</span>
+              <span>🔥 Zero Processing Fee</span>
             </div>
             <div className="navbar-marquee-item">
               <div className="navbar-social-links">
@@ -182,9 +264,6 @@ const Navbar = () => {
                 alt="Global Overseas Logo"
                 className="navbar-logo-img"
               />
-              <span className="navbar-logo-text">
-                GLOBAL<span>OVERSEAS</span>
-              </span>
             </a>
           </div>
 
@@ -192,49 +271,90 @@ const Navbar = () => {
             className={`navbar-nav-links ${mobileMenuOpen ? "navbar-active" : ""}`}
           >
             <li>
-              <Link to="/home" className="navbar-link-active">
-                HOME
+              <Link
+                to="/home"
+                className={isHomeActive ? "navbar-link-active" : ""}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Home
               </Link>
             </li>
             <li className="navbar-dropdown">
-              <Link to="/services">
-                Services <ChevronDown size={14} />
+              <Link
+                to="/services"
+                className={isServicesActive ? "navbar-link-active" : ""}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Services <ChevronDown size={15} strokeWidth={2.4} />
               </Link>
               <ul className="navbar-dropdown-menu">
-                <li>
-                  <Link to="/services">Student Visa</Link>
-                </li>
-                <li>
-                  <Link to="/services">Work Permit</Link>
-                </li>
-                <li>
-                  <Link to="/services">PR Consultancy</Link>
-                </li>
-                <li>
-                  <Link to="/services">IELTS Coaching</Link>
-                </li>
+                {SERVICE_MENU_ITEMS.map(({ title, subtitle, path, icon: Icon, color }) => (
+                  <li key={title}>
+                    <Link
+                      to={path}
+                      className="navbar-dropdown-item"
+                      style={{ "--dd-color": color }}
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      <span className="navbar-dropdown-icon" aria-hidden="true">
+                        <Icon size={18} strokeWidth={2.2} />
+                      </span>
+                      <span className="navbar-dropdown-text">
+                        <strong>{title}</strong>
+                        <small>{subtitle}</small>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </li>
             <li>
-              <Link to="/about">About Us</Link>
+              <Link
+                to="/tools"
+                className={isToolsActive ? "navbar-link-active" : ""}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Tools
+              </Link>
             </li>
             <li>
-              <Link to="/contact">Contact</Link>
+              <Link
+                to="/about"
+                className={isAboutActive ? "navbar-link-active" : ""}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/contact"
+                className={isContactActive ? "navbar-link-active" : ""}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Contact Us
+              </Link>
             </li>
             <li className="navbar-mobile-only">
               <div className="navbar-mobile-contact">
                 <p>
-                  <Phone size={16} /> +1 (800) 123-4567
+                  <Phone size={16} /> 9642018657, 9866289853
                 </p>
                 <p>
-                  <MapPin size={16} /> Global Plaza, Suite 400, NY
+                  <Mail size={16} /> itstimetoflyoverseas02@gmail.com
+                </p>
+                <p>
+                  <MapPin size={16} /> Macherla, Palnadu Dist, Andhra Pradesh 522426
                 </p>
               </div>
             </li>
           </ul>
 
           <div className="navbar-nav-actions">
-            <button className="navbar-btn-quote">Get Free Quote</button>
+            <Link to="/contact" className="navbar-btn-quote">
+              <Send size={15} strokeWidth={2.3} />
+              <span>Get Free Guidance</span>
+            </Link>
             <button
               className="navbar-mobile-menu-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

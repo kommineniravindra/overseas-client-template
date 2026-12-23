@@ -1,32 +1,35 @@
-import React from 'react';
-import { Users, BookOpen, Award, Globe } from 'lucide-react';
+import { Users, FileCheck2, ShieldCheck, BadgeIndianRupee } from 'lucide-react';
 import '../Homestyle/Stats.css';
 
 const Stats = () => {
   const stats = [
     { 
-      icon: <Globe size={28} />, 
-      value: '15+', 
-      label: 'Years of Excellence',
-      color: '#3b82f6' 
+      icon: <BadgeIndianRupee size={28} />, 
+      value: '₹0', 
+      label: 'Processing Fee',
+      color: '#0a58ca',
+      colorEnd: '#2563eb'
     },
     { 
       icon: <Users size={28} />, 
-      value: '10k+', 
-      label: 'Students Assisted',
-      color: '#10b981' 
+      value: '1-on-1', 
+      label: 'Personal Guidance',
+      color: '#0d9488',
+      colorEnd: '#14b8a6'
     },
     { 
-      icon: <BookOpen size={28} />, 
-      value: '500+', 
-      label: 'Partner Universities',
-      color: '#8b5cf6' 
+      icon: <FileCheck2 size={28} />, 
+      value: 'End-to-End', 
+      label: 'Visa & Docs Support',
+      color: '#e65100',
+      colorEnd: '#ff8a1f'
     },
     { 
-      icon: <Award size={28} />, 
-      value: '99%', 
-      label: 'Visa Success Rate',
-      color: '#f59e0b' 
+      icon: <ShieldCheck size={28} />, 
+      value: '100%', 
+      label: 'Transparent Process',
+      color: '#6d28d9',
+      colorEnd: '#8b5cf6'
     },
   ];
 
@@ -39,7 +42,8 @@ const Stats = () => {
             className="stat-card reveal" 
             style={{ 
               animationDelay: `${index * 0.1}s`,
-              '--item-color': stat.color 
+              '--item-color': stat.color,
+              '--item-color-end': stat.colorEnd
             }}
           >
             <div className="stat-icon-box">{stat.icon}</div>

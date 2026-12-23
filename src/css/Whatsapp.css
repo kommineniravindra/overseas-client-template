@@ -2,93 +2,113 @@
   position: fixed;
   width: 60px;
   height: 60px;
-  bottom: 15px;
-  right: 15px;
+  bottom: 24px;
+  right: 24px;
   background-color: #25d366;
-  color: #FFF;
-  border-radius: 50px;
-  text-align: center;
-  font-size: 30px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  z-index: 9999;
+  color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.42);
+  z-index: 2147483000;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  visibility: visible;
+  opacity: 1;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
   cursor: pointer;
   text-decoration: none;
 }
 
+.whatsapp-icon {
+  position: relative;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  display: block;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
 .whatsapp-float:hover {
-  transform: scale(1.1) translateY(-5px);
+  transform: scale(1.08) translateY(-4px);
   background-color: #20ba5a;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 26px rgba(32, 186, 90, 0.5);
 }
 
 .whatsapp-pulse {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background-color: #25d366;
   border-radius: 50%;
-  z-index: -1;
+  z-index: 1;
+  pointer-events: none;
   animation: whatsapp-pulse-animation 2s infinite;
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
 @keyframes whatsapp-pulse-animation {
   0% {
     transform: scale(1);
-    opacity: 0.7;
+    opacity: 0.65;
   }
   100% {
-    transform: scale(1.6);
+    transform: scale(1.55);
     opacity: 0;
   }
 }
 
 .whatsapp-tooltip {
   position: absolute;
-  right: 75px;
-  background-color: #333;
-  color: #fff;
-  padding: 8px 15px;
+  right: 72px;
+  background-color: #07224d;
+  color: #ffffff;
+  padding: 8px 14px;
   border-radius: 8px;
-  font-size: 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  pointer-events: none;
+  transition: opacity 0.25s ease, right 0.25s ease, visibility 0.25s ease;
+  box-shadow: 0 6px 16px rgba(7, 34, 77, 0.22);
 }
 
 .whatsapp-tooltip::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   right: -5px;
   transform: translateY(-50%) rotate(45deg);
   width: 10px;
   height: 10px;
-  background-color: #333;
+  background-color: #07224d;
 }
 
 .whatsapp-float:hover .whatsapp-tooltip {
   opacity: 1;
   visibility: visible;
-  right: 85px;
+  right: 78px;
 }
 
 @media (max-width: 768px) {
   .whatsapp-float {
-    width: 50px;
-    height: 50px;
-    bottom: 20px;
-    right: 20px;
+    width: 52px;
+    height: 52px;
+    bottom: 18px;
+    right: 18px;
   }
-  
+
+  .whatsapp-icon {
+    width: 28px;
+    height: 28px;
+  }
+
   .whatsapp-tooltip {
-    display: none; /* Hide tooltip on mobile */
+    display: none;
   }
 }
