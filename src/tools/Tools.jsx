@@ -7,8 +7,6 @@ import {
   BookOpenCheck,
   Sparkles,
   ChevronRight,
-  ArrowRight,
-  MessageCircle,
   Info,
 } from "lucide-react";
 import EligibilityChecker from "./EligibilityChecker";
@@ -142,32 +140,6 @@ const Tools = () => {
               interest rates vary by intake and profile — confirm with our
               Macherla advisors during your free counselling session.
             </p>
-          </div>
-
-          {/* Bottom CTA */}
-          <div className="tl-cta-strip">
-            <div>
-              <h2>Want a Personalized Plan Based on Your Results?</h2>
-              <p>
-                Talk to our team for zero-processing-fee shortlisting, exact fee
-                sheets, and step-by-step visa guidance.
-              </p>
-            </div>
-            <div className="tl-cta-actions">
-              <Link to="/contact" className="tl-btn-primary">
-                <span>Book Free Counselling</span>
-                <ArrowRight size={16} strokeWidth={2.4} />
-              </Link>
-              <a
-                href="https://wa.me/919642018657?text=Hi%2C%20I%20used%20your%20online%20calculators%20and%20would%20like%20free%20guidance."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tl-btn-whatsapp"
-              >
-                <MessageCircle size={17} strokeWidth={2.2} />
-                <span>WhatsApp Us</span>
-              </a>
-            </div>
           </div>
         </div>
       </section>

@@ -427,18 +427,78 @@
   }
 
   .footer-cta-actions {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 8px;
     width: 100%;
   }
 
   .footer-cta-primary,
   .footer-cta-whatsapp {
-    flex: 1;
+    width: 100%;
     justify-content: center;
+    padding: 11px 10px;
+    font-size: 0.78rem;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .footer-cta-primary svg,
+  .footer-cta-whatsapp svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .footer-main {
+    padding: 38px 0 32px;
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 26px;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 24px 16px;
+  }
+
+  .footer-grid > .footer-brand,
+  .footer-grid > .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-logo-box {
+    padding: 8px 14px;
+    margin-bottom: 14px;
+  }
+
+  .footer-logo-img {
+    height: 68px;
+    margin: -8px 0 -10px 0;
+  }
+
+  .footer-desc {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+
+  .footer-col-title {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+
+  .footer-links {
+    gap: 8px;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+
+  .footer-contact-list a,
+  .footer-contact-list span {
+    font-size: 0.84rem;
+    word-break: break-word;
   }
 
   .footer-bottom-inner {

@@ -15,6 +15,11 @@ import {
   Award,
   Landmark,
   PlaneTakeoff,
+  Home,
+  Layers,
+  Calculator,
+  Info,
+  PhoneCall,
 } from "lucide-react";
 
 const SERVICE_MENU_ITEMS = [
@@ -83,6 +88,7 @@ import { Link, useLocation } from "react-router-dom";
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const { pathname } = useLocation();
 
   const isHomeActive = pathname === "/" || pathname === "/home";
@@ -270,23 +276,54 @@ const Navbar = () => {
           <ul
             className={`navbar-nav-links ${mobileMenuOpen ? "navbar-active" : ""}`}
           >
+            <li className="navbar-mobile-only navbar-drawer-header">
+              <span>Navigation</span>
+              <button
+                type="button"
+                className="navbar-drawer-close"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </li>
             <li>
               <Link
                 to="/home"
                 className={isHomeActive ? "navbar-link-active" : ""}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Home
+                <span className="navbar-link-icon" aria-hidden="true">
+                  <Home size={18} strokeWidth={2.2} />
+                </span>
+                <span>Home</span>
               </Link>
             </li>
-            <li className="navbar-dropdown">
-              <Link
-                to="/services"
-                className={isServicesActive ? "navbar-link-active" : ""}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Services <ChevronDown size={15} strokeWidth={2.4} />
-              </Link>
+            <li
+              className={`navbar-dropdown ${mobileServicesOpen ? "is-mobile-open" : ""}`}
+            >
+              <div className="navbar-dropdown-trigger">
+                <Link
+                  to="/services"
+                  className={isServicesActive ? "navbar-link-active" : ""}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <span className="navbar-link-icon" aria-hidden="true">
+                    <Layers size={18} strokeWidth={2.2} />
+                  </span>
+                  <span>Services</span>
+                  <ChevronDown size={15} strokeWidth={2.4} className="navbar-desktop-chevron" />
+                </Link>
+                <button
+                  type="button"
+                  className="navbar-mobile-expand"
+                  aria-label="Toggle services submenu"
+                  aria-expanded={mobileServicesOpen}
+                  onClick={() => setMobileServicesOpen((prev) => !prev)}
+                >
+                  <ChevronDown size={18} strokeWidth={2.3} />
+                </button>
+              </div>
               <ul className="navbar-dropdown-menu">
                 {SERVICE_MENU_ITEMS.map(({ title, subtitle, path, icon: Icon, color }) => (
                   <li key={title}>
@@ -294,7 +331,10 @@ const Navbar = () => {
                       to={path}
                       className="navbar-dropdown-item"
                       style={{ "--dd-color": color }}
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setMobileServicesOpen(false);
+                      }}
                     >
                       <span className="navbar-dropdown-icon" aria-hidden="true">
                         <Icon size={18} strokeWidth={2.2} />
@@ -314,7 +354,10 @@ const Navbar = () => {
                 className={isToolsActive ? "navbar-link-active" : ""}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Tools
+                <span className="navbar-link-icon" aria-hidden="true">
+                  <Calculator size={18} strokeWidth={2.2} />
+                </span>
+                <span>Tools</span>
               </Link>
             </li>
             <li>
@@ -323,7 +366,10 @@ const Navbar = () => {
                 className={isAboutActive ? "navbar-link-active" : ""}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                About Us
+                <span className="navbar-link-icon" aria-hidden="true">
+                  <Info size={18} strokeWidth={2.2} />
+                </span>
+                <span>About Us</span>
               </Link>
             </li>
             <li>
@@ -332,20 +378,45 @@ const Navbar = () => {
                 className={isContactActive ? "navbar-link-active" : ""}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Contact Us
+                <span className="navbar-link-icon" aria-hidden="true">
+                  <PhoneCall size={18} strokeWidth={2.2} />
+                </span>
+                <span>Contact Us</span>
               </Link>
             </li>
-            <li className="navbar-mobile-only">
+            <li className="navbar-mobile-only navbar-mobile-cta-item">
+              <Link
+                to="/contact"
+                className="navbar-btn-quote"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Send size={15} strokeWidth={2.3} />
+                <span>Get Free Guidance</span>
+              </Link>
+            </li>
+            <li className="navbar-mobile-only navbar-mobile-contact-item">
               <div className="navbar-mobile-contact">
-                <p>
-                  <Phone size={16} /> 9642018657, 9866289853
-                </p>
-                <p>
-                  <Mail size={16} /> itstimetoflyoverseas02@gmail.com
-                </p>
-                <p>
-                  <MapPin size={16} /> Macherla, Palnadu Dist, Andhra Pradesh 522426
-                </p>
+                <a href="tel:+919642018657" className="navbar-mobile-contact-row">
+                  <span className="navbar-contact-badge" aria-hidden="true">
+                    <Phone size={15} />
+                  </span>
+                  <span>+91 9642018657, 9866289853</span>
+                </a>
+                <a
+                  href="mailto:itstimetoflyoverseas02@gmail.com"
+                  className="navbar-mobile-contact-row"
+                >
+                  <span className="navbar-contact-badge" aria-hidden="true">
+                    <Mail size={15} />
+                  </span>
+                  <span>itstimetoflyoverseas02@gmail.com</span>
+                </a>
+                <div className="navbar-mobile-contact-row">
+                  <span className="navbar-contact-badge" aria-hidden="true">
+                    <MapPin size={15} />
+                  </span>
+                  <span>Macherla, Palnadu Dist, Andhra Pradesh 522426</span>
+                </div>
               </div>
             </li>
           </ul>

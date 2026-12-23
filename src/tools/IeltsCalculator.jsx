@@ -296,7 +296,7 @@ const IeltsCalculator = () => {
           </div>
 
           <p className="ie-round-note">
-            Raw average: <strong>{average.toFixed(2)}</strong> → rounded to{" "}
+            Avg: <strong>{average.toFixed(2)}</strong> → Band{" "}
             <strong>{overall.toFixed(1)}</strong>
             <br />
             Lowest section: <strong>{lowestSkill.toFixed(1)}</strong>

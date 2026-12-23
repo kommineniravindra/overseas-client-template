@@ -545,31 +545,62 @@
   .contact-page::after {
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.52) 0%,
-      rgba(255, 255, 255, 0.32) 55%,
-      rgba(255, 255, 255, 0.12) 100%
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.56) 52%,
+      rgba(255, 255, 255, 0.25) 100%
     );
   }
 
   .contact-inner {
     grid-template-columns: 1fr;
-    padding: 32px 20px 20px;
-    gap: 26px;
+    padding: 28px 16px 18px;
+    gap: 24px;
   }
 
   .contact-heading {
-    font-size: 2.35rem;
+    font-size: 2.2rem;
   }
 
   .contact-subtitle {
     max-width: 100%;
-    margin: 10px 0 20px;
-    font-size: 0.98rem;
+    margin: 8px 0 18px;
+    font-size: 0.94rem;
+  }
+
+  .contact-icon-circle {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .contact-icon-circle svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .contact-detail-item {
+    gap: 10px;
+  }
+
+  .contact-detail-link {
+    font-size: 0.84rem;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-detail-address {
+    font-size: 0.86rem;
+    max-width: 100%;
   }
 
   .contact-tagline {
-    margin-top: 12px;
+    margin-top: 14px;
     padding: 0;
+  }
+
+  .contact-tagline-top,
+  .contact-tagline-bottom {
+    text-shadow: 0 2px 14px rgba(255, 255, 255, 0.92);
   }
 
   .contact-tagline-bottom {
@@ -581,25 +612,35 @@
   }
 
   .contact-form-card {
-    padding: 38px 18px 20px;
+    padding: 36px 16px 18px;
   }
 
   .contact-trust-wrapper {
-    padding: 0 16px 24px;
+    padding: 0 14px 20px;
   }
 
   .contact-trust-bar {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 12px;
+    border-radius: 18px;
   }
 
   .contact-trust-item {
-    padding: 8px 10px;
-    border-bottom: 1px solid #e6eef7;
+    padding: 8px 6px;
+    gap: 8px;
+    border-bottom: none;
+    background: #f5f9ff;
+    border-radius: 12px;
   }
 
-  .contact-trust-item:last-child {
-    border-bottom: none;
+  .contact-trust-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .contact-trust-text {
+    font-size: 0.76rem;
+    line-height: 1.25;
   }
 }

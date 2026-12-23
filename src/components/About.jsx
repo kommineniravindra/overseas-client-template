@@ -17,9 +17,6 @@ import {
   Compass,
   Users,
   CheckCircle2,
-  Phone,
-  Mail,
-  MapPin,
 } from "lucide-react";
 import "../css/About.css";
 
@@ -303,49 +300,6 @@ const About = () => {
                 <p className="about-process-desc">{desc}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Closing CTA Banner */}
-      <section className="about-cta-section">
-        <div className="about-section-container">
-          <div className="about-cta-card">
-            <div className="about-cta-copy">
-              <h2 className="about-cta-title">
-                Ready to Take the First Step?
-              </h2>
-              <p className="about-cta-desc">
-                Visit our office in Macherla or reach out today for personalized
-                overseas education and visa guidance.
-              </p>
-              <div className="about-cta-meta">
-                <a href="tel:+919642018657" className="about-cta-link">
-                  <Phone size={15} />
-                  <span>+91 9642018657</span>
-                </a>
-                <a href="tel:+919866289853" className="about-cta-link">
-                  <Phone size={15} />
-                  <span>+91 9866289853</span>
-                </a>
-                <a
-                  href="mailto:itstimetoflyoverseas02@gmail.com"
-                  className="about-cta-link"
-                >
-                  <Mail size={15} />
-                  <span>itstimetoflyoverseas02@gmail.com</span>
-                </a>
-                <span className="about-cta-link">
-                  <MapPin size={15} />
-                  <span>Macherla, Palnadu Dist, Andhra Pradesh 522426</span>
-                </span>
-              </div>
-            </div>
-
-            <Link to="/contact" className="about-btn-primary about-cta-btn">
-              <span>Contact Us Today</span>
-              <ArrowRight size={17} strokeWidth={2.3} />
-            </Link>
           </div>
         </div>
       </section>

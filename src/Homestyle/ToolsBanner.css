@@ -1,3 +1,8 @@
+.tb-section,
+.tb-section * {
+  box-sizing: border-box;
+}
+
 .tb-section {
   padding: 68px 24px;
   background: linear-gradient(180deg, #ffffff 0%, #f4f8fd 100%);
@@ -124,9 +129,19 @@
 @media (max-width: 900px) {
   .tb-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tb-card {
+    height: auto;
+    padding: 22px 20px;
   }
 
   .tb-section {
-    padding: 52px 18px;
+    padding: 46px 16px;
+  }
+
+  .tb-header {
+    margin-bottom: 26px;
   }
 }

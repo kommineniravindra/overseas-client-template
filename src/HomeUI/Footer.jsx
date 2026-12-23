@@ -27,6 +27,7 @@ const DESTINATIONS = [
   { label: "Study in New Zealand", to: "/destinations/new-zealand" },
   { label: "Study in Singapore", to: "/destinations/singapore" },
   { label: "Study in Malaysia", to: "/destinations/malaysia" },
+  { label: "Study in France", to: "/destinations/france" },
 ];
 
 const Footer = () => {

@@ -314,26 +314,58 @@
   }
 
   .about-text {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .about-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .about-btn-primary,
+  .about-btn-secondary {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+    padding: 11px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    gap: 5px;
+  }
+
+  .about-btn-primary svg,
+  .about-btn-secondary svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
   }
 
   .about-values-wrapper {
-    padding: 18px 16px 24px;
+    padding: 18px 14px 22px;
   }
 
   .about-values-bar {
-    grid-template-columns: 1fr;
-    gap: 4px;
-    padding: 26px 16px 14px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 6px;
+    padding: 26px 12px 14px;
+    border-radius: 18px;
   }
 
   .about-value-item {
-    padding: 9px 6px;
-    border-bottom: 1px solid #e6eef7;
+    justify-content: flex-start;
+    padding: 7px 8px;
+    border-right: none;
+    border-bottom: none;
+    background: #f5f9ff;
+    border-radius: 10px;
   }
 
   .about-value-item:last-child {
-    border-bottom: none;
+    grid-column: 1 / -1;
+    justify-content: center;
   }
 }
 

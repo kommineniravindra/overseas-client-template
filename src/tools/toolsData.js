@@ -179,6 +179,26 @@ export const COUNTRIES_DATA = [
     highlight: "Very affordable branch campuses",
     servicePath: "/services/scholarship-guide",
   },
+  {
+    id: "france",
+    name: "France",
+    code: "FR",
+    color: "#1d4ed8",
+    currencyCode: "EUR",
+    currencySymbol: "€",
+    inrRate: 92,
+    tuitionRange: { min: 3000, mid: 10500, max: 18000 },
+    livingAnnual: { budget: 9600, moderate: 11800, comfortable: 14500 },
+    oneTimeBuffer: 2200,
+    ieltsOverall: 6.0,
+    ieltsEach: 5.5,
+    minPercent: 55,
+    maxBacklogs: 8,
+    postStudyWork: "2 yrs APS (Master's)",
+    intakes: "Sep, Jan",
+    highlight: "Top business, AI & affordable public unis",
+    servicePath: "/services/student-visa",
+  },
 ];
 
 // Official IELTS raw-score-to-band conversion (approximate standard tables out of 40)

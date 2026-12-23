@@ -29,9 +29,8 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
@@ -39,7 +38,7 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  padding: 18px 24px;
+  padding: 18px 20px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -47,7 +46,9 @@
   border: 1px solid rgba(10, 38, 71, 0.06);
   border-top: 3px solid var(--item-color);
   transition: all 0.3s ease;
-  min-width: 215px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
   box-shadow: 0 10px 26px rgba(7, 34, 77, 0.1);
 }
 
@@ -111,12 +112,81 @@
   margin: 3px 0 0 0;
 }
 
-@media (max-width: 640px) {
-  .stat-card {
-    min-width: 140px;
-    padding: 8px 12px;
+@media (max-width: 992px) {
+  .stat-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 0 18px;
   }
+}
+
+@media (max-width: 640px) {
+  .stat-section {
+    margin-top: -22px;
+  }
+
+  .stat-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .stat-card {
+    padding: 12px 10px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .stat-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .stat-icon-box svg {
+    width: 20px;
+    height: 20px;
+  }
+
   .stat-number {
-    font-size: 1.2rem;
+    font-size: 1.02rem;
+    white-space: normal;
+  }
+
+  .stat-desc {
+    font-size: 0.62rem;
+    letter-spacing: 0.35px;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 400px) {
+  .stat-container {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .stat-card {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+
+  .stat-icon-box {
+    width: 34px;
+    height: 34px;
+  }
+
+  .stat-icon-box svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .stat-number {
+    font-size: 0.92rem;
+  }
+
+  .stat-desc {
+    font-size: 0.56rem;
+    letter-spacing: 0.2px;
   }
 }
