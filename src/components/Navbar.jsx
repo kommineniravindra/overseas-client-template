@@ -6,7 +6,6 @@ import {
   Menu,
   X,
   ChevronDown,
-  Send,
   GraduationCap,
   Briefcase,
   ShieldCheck,
@@ -20,6 +19,7 @@ import {
   Calculator,
   Info,
   PhoneCall,
+  MessageCircle,
 } from "lucide-react";
 
 const SERVICE_MENU_ITEMS = [
@@ -262,6 +262,82 @@ const Navbar = () => {
 
       {/* Main Navbar */}
       <nav className="navbar-main-nav">
+        {/* Subtle Animated Flight Layer on Right Side */}
+        <div className="navbar-flight-layer" aria-hidden="true">
+          <svg
+            viewBox="0 0 1440 70"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            className="navbar-flight-svg"
+          >
+            <defs>
+              <path
+                id="navRouteOrange"
+                d="M 880 60 Q 1120 4 1460 28"
+              />
+              <path
+                id="navRouteBlue"
+                d="M 960 12 Q 1200 66 1470 20"
+              />
+            </defs>
+
+            <use
+              href="#navRouteOrange"
+              stroke="rgba(244, 109, 10, 0.28)"
+              strokeWidth="1.6"
+              strokeDasharray="6 7"
+              className="navbar-flight-dash"
+            />
+            <use
+              href="#navRouteBlue"
+              stroke="rgba(10, 62, 151, 0.22)"
+              strokeWidth="1.4"
+              strokeDasharray="5 7"
+              className="navbar-flight-dash is-slow"
+            />
+
+            {/* Pin node */}
+            <circle cx="1125" cy="30" r="3" fill="#f46d0a" opacity="0.55" />
+            <circle
+              cx="1125"
+              cy="30"
+              r="7"
+              stroke="#f46d0a"
+              strokeWidth="1.2"
+              className="navbar-flight-pulse"
+            />
+
+            {/* Animated Orange Jet */}
+            <g fill="#f46d0a">
+              <path
+                d="M -6 -1.5 L -1 -1.5 L -3.5 -6 L -1.5 -6 L 2 -1.5 L 5.5 -1.5 C 6.8 -1.5 7.4 -0.7 7.4 0 C 7.4 0.7 6.8 1.5 5.5 1.5 L 2 1.5 L -1.5 6 L -3.5 6 L -1 1.5 L -6 1.5 L -7.6 3.5 L -8.9 3.5 L -7.9 0 L -8.9 -3.5 L -7.6 -3.5 Z"
+              />
+              <animateMotion
+                dur="9s"
+                repeatCount="indefinite"
+                rotate="auto"
+              >
+                <mpath href="#navRouteOrange" />
+              </animateMotion>
+            </g>
+
+            {/* Animated Royal Blue Jet */}
+            <g fill="#0a3e97" opacity="0.88">
+              <path
+                d="M -5.5 -1.3 L -0.9 -1.3 L -3.1 -5.2 L -1.3 -5.2 L 1.8 -1.3 L 4.8 -1.3 C 6 -1.3 6.6 -0.6 6.6 0 C 6.6 0.6 6 1.3 4.8 1.3 L 1.8 1.3 L -1.3 5.2 L -3.1 5.2 L -0.9 1.3 L -5.5 1.3 L -6.8 3 L -8 3 L -7.1 0 L -8 -3 L -6.8 -3 Z"
+              />
+              <animateMotion
+                dur="11.5s"
+                begin="3.5s"
+                repeatCount="indefinite"
+                rotate="auto"
+              >
+                <mpath href="#navRouteBlue" />
+              </animateMotion>
+            </g>
+          </svg>
+        </div>
+
         <div className="navbar-container navbar-nav-content">
           <div className="navbar-logo">
             <a href="/">
@@ -384,16 +460,6 @@ const Navbar = () => {
                 <span>Contact Us</span>
               </Link>
             </li>
-            <li className="navbar-mobile-only navbar-mobile-cta-item">
-              <Link
-                to="/contact"
-                className="navbar-btn-quote"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <Send size={15} strokeWidth={2.3} />
-                <span>Get Free Guidance</span>
-              </Link>
-            </li>
             <li className="navbar-mobile-only navbar-mobile-contact-item">
               <div className="navbar-mobile-contact">
                 <a href="tel:+919642018657" className="navbar-mobile-contact-row">
@@ -422,10 +488,28 @@ const Navbar = () => {
           </ul>
 
           <div className="navbar-nav-actions">
-            <Link to="/contact" className="navbar-btn-quote">
-              <Send size={15} strokeWidth={2.3} />
-              <span>Get Free Guidance</span>
-            </Link>
+            <div className="navbar-right-widget">
+              <a href="tel:+919642018657" className="navbar-helpline">
+                <span className="navbar-helpline-icon" aria-hidden="true">
+                  <Phone size={15} strokeWidth={2.4} />
+                </span>
+                <span className="navbar-helpline-text">
+                  <small>Free Helpline</small>
+                  <strong>+91 9642018657</strong>
+                </span>
+              </a>
+              <span className="navbar-right-divider" aria-hidden="true" />
+              <a
+                href="https://wa.me/919642018657?text=Hi%2C%20I%20would%20like%20free%20overseas%20counselling."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="navbar-right-wa"
+                aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp"
+              >
+                <MessageCircle size={18} strokeWidth={2.3} />
+              </a>
+            </div>
             <button
               className="navbar-mobile-menu-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
