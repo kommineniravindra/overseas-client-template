@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Whatsapp from "./components/Whatsapp";
 import Home from "./components/Home";
 import Services from "./components/Services";
+import Process from "./components/Process";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import StudentVisa from "./services/StudentVisa";
@@ -53,6 +54,7 @@ function App() {
           path="/services/post-arrival-support"
           element={<PostArrivalSupport />}
         />
+        <Route path="/process" element={<Process />} />
         <Route path="/tools" element={<Tools />} />
         <Route path="/destinations/:slug" element={<DestinationDetail />} />
         <Route path="/about" element={<About />} />

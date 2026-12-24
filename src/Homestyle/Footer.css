@@ -253,8 +253,8 @@
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.35fr 0.75fr 0.85fr 1.15fr;
-  gap: 38px;
+  grid-template-columns: 1.15fr 0.65fr 1.28fr 1.02fr;
+  gap: 34px;
 }
 
 .footer-logo-box {
@@ -311,6 +311,19 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.footer-links-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 10px;
+}
+
+.footer-links-2col a {
+  font-size: 0.84rem;
+  gap: 5px;
+  line-height: 1.35;
 }
 
 .footer-links a {
@@ -460,8 +473,26 @@
   }
 
   .footer-grid > .footer-brand,
+  .footer-grid > .footer-quick-col,
+  .footer-grid > .footer-destinations-col,
   .footer-grid > .footer-col:last-child {
     grid-column: 1 / -1;
+  }
+
+  .footer-quick-col .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 9px;
+  }
+
+  .footer-links-2col {
+    column-gap: 12px;
+    row-gap: 9px;
+  }
+
+  .footer-links-2col a {
+    font-size: 0.82rem;
   }
 
   .footer-logo-box {

@@ -1,0 +1,1140 @@
+/* =========================================================
+   Photorealistic 3D Parallax Cinema — Process Page
+   Scoped strictly to .p3x-* classes so global CSS stays safe
+   ========================================================= */
+
+.p3x-scroll-track {
+  position: relative;
+  width: 100%;
+  background: #061836;
+  margin-top: 82px;
+}
+
+.p3x-sticky-stage {
+  position: sticky;
+  top: 82px;
+  width: 100%;
+  height: calc(100vh - 82px);
+  min-height: 580px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px clamp(20px, 4vw, 56px) 108px;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  color: #ffffff;
+}
+
+/* ---------- Full-bleed Photorealistic Background Stack ---------- */
+.p3x-bg-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.p3x-bg-layer {
+  position: absolute;
+  inset: -4%;
+  opacity: 0;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s linear;
+  will-change: opacity, transform;
+}
+
+.p3x-bg-layer.is-active {
+  opacity: 1;
+}
+
+.p3x-bg-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(10px) saturate(1.12) brightness(0.68);
+}
+
+.p3x-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      108deg,
+      rgba(5, 19, 44, 0.88) 0%,
+      rgba(6, 26, 61, 0.72) 45%,
+      rgba(5, 19, 44, 0.82) 100%
+    ),
+    radial-gradient(circle at 20% 80%, rgba(244, 109, 10, 0.14), transparent 48%);
+}
+
+.p3x-bg-aura {
+  position: absolute;
+  inset: 0;
+  transition: background 0.9s ease;
+  pointer-events: none;
+}
+
+/* ---------- Top Utility Bar ---------- */
+.p3x-top-bar {
+  position: absolute;
+  top: 18px;
+  left: clamp(20px, 4vw, 56px);
+  right: clamp(20px, 4vw, 56px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.p3x-top-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 7px;
+  border-radius: 999px;
+  background: rgba(7, 29, 66, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.p3x-top-crest {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 2px;
+}
+
+.p3x-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.p3x-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(7, 29, 66, 0.72);
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.22s ease;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.p3x-mini-btn:hover:not(:disabled) {
+  background: #f46d0a;
+  border-color: #ff8a1f;
+  transform: translateY(-1px);
+}
+
+.p3x-mini-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.p3x-mini-btn.is-text {
+  padding: 0 13px;
+}
+
+/* ---------- Main 2-Column 3D Cinema Grid ---------- */
+.p3x-stage-grid {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1360px;
+  margin: 26px auto 0;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.88fr) minmax(420px, 1.25fr);
+  align-items: center;
+  gap: clamp(24px, 3.8vw, 56px);
+}
+
+/* ---------- Left Narrative Glass Card ---------- */
+.p3x-narrative-card {
+  position: relative;
+  padding: clamp(22px, 2.8vw, 34px);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(8, 29, 66, 0.76) 0%,
+    rgba(5, 19, 44, 0.62) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: 4px solid var(--stage-color, #f46d0a);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(2, 10, 28, 0.48);
+  animation: p3xCardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes p3xCardReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.p3x-stage-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #fff3e8;
+  background: rgba(244, 109, 10, 0.22);
+  border: 1px solid rgba(255, 138, 31, 0.45);
+}
+
+.p3x-stage-title {
+  margin: 0 0 12px;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(26px, 2.9vw, 40px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.p3x-stage-subtitle {
+  margin: 0 0 18px;
+  font-size: clamp(13.5px, 1.05vw, 15.5px);
+  line-height: 1.65;
+  color: rgba(226, 236, 255, 0.9);
+}
+
+.p3x-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.p3x-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #e8f1ff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.p3x-nav-hint {
+  display: flex;
+  align-items: center;
+}
+
+.p3x-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.p3x-next-link:hover {
+  background: linear-gradient(135deg, #f46d0a, #ff8a1f);
+  border-color: transparent;
+  transform: translateX(3px);
+}
+
+.p3x-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.p3x-btn-primary,
+.p3x-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.p3x-btn-primary {
+  background: linear-gradient(135deg, #f46d0a 0%, #ff8a1f 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(244, 109, 10, 0.38);
+}
+
+.p3x-btn-whatsapp {
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(22, 163, 74, 0.32);
+}
+
+.p3x-btn-primary:hover,
+.p3x-btn-whatsapp:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Right 3D Floating Cinema Showcase ---------- */
+.p3x-cinema-perspective {
+  perspective: 1600px;
+  width: 100%;
+}
+
+.p3x-cinema-frame {
+  position: relative;
+  border-radius: 24px;
+  padding: 8px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(10, 62, 151, 0.32) 50%,
+    rgba(244, 109, 10, 0.32) 100%
+  );
+  box-shadow: 0 36px 90px rgba(2, 8, 24, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.p3x-cinema-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #071d42;
+}
+
+.p3x-cinema-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p3x-cinema-photo.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.p3x-cinema-gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    transparent 36%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.p3x-cinema-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 19, 44, 0.16) 0%,
+    transparent 45%,
+    rgba(5, 19, 44, 0.68) 100%
+  );
+  pointer-events: none;
+}
+
+.p3x-cinema-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(6, 22, 52, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.p3x-cinema-badge span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.p3x-cinema-overlay-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  pointer-events: none;
+}
+
+.p3x-cinema-overlay-slot > * {
+  pointer-events: auto;
+}
+
+/* ---------- Scene-Specific Photorealistic Overlays ---------- */
+.p3x-overlay-strip.p3x-exterior-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 30px rgba(4, 16, 40, 0.32);
+}
+
+.p3x-brand-logo-wide {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.p3x-overlay-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.p3x-overlay-pill.is-orange {
+  background: linear-gradient(135deg, #f46d0a, #ff8a1f);
+  color: #ffffff;
+}
+
+.p3x-lobby-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  align-self: flex-start;
+  padding: 9px 15px 9px 9px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #07224d;
+  box-shadow: 0 12px 28px rgba(4, 16, 40, 0.28);
+}
+
+.p3x-crest-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.p3x-lobby-crest strong {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.p3x-lobby-crest span {
+  display: block;
+  font-size: 10.5px;
+  color: #475569;
+}
+
+/* Interactive LED TV Deck (Scene 04) */
+.p3x-tv-widget {
+  width: min(360px, 100%);
+  align-self: flex-end;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(6, 22, 52, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.p3x-tv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.p3x-tv-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+}
+
+.p3x-tv-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.p3x-tv-tab {
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.p3x-tv-tab.is-active {
+  background: #f46d0a;
+  color: #ffffff;
+}
+
+.p3x-tv-screen {
+  position: relative;
+  height: 138px;
+  overflow: hidden;
+}
+
+.p3x-tv-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p3x-tv-screen-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 22, 52, 0.12) 0%,
+    rgba(6, 22, 52, 0.88) 100%
+  );
+}
+
+.p3x-tv-info {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+}
+
+.p3x-tv-tag {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #ff9c42;
+}
+
+.p3x-tv-info h4 {
+  margin: 1px 0 2px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.p3x-tv-info p {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  color: rgba(226, 236, 255, 0.9);
+}
+
+.p3x-tv-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.p3x-tv-metrics span {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Floating Exam / Step Chips */
+.p3x-floating-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.p3x-exam-chip {
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: rgba(7, 29, 66, 0.84);
+  border: 1px solid rgba(255, 138, 31, 0.55);
+  backdrop-filter: blur(8px);
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+.p3x-step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(7, 29, 66, 0.84);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #dcfce7;
+}
+
+/* Document Checklist Stack (Scene 06) */
+.p3x-doc-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.p3x-doc-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: rgba(6, 22, 52, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.p3x-doc-item.is-checked {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.p3x-doc-tick {
+  color: #4ade80;
+}
+
+/* Offer Letter & Loan Cards */
+.p3x-offer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  align-self: flex-start;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(7, 29, 66, 0.88);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+}
+
+.p3x-offer-badge.is-blue {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.p3x-offer-icon {
+  color: #fbbf24;
+  flex-shrink: 0;
+}
+
+.p3x-offer-badge.is-blue .p3x-offer-icon {
+  color: #38bdf8;
+}
+
+.p3x-offer-badge strong {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.p3x-offer-badge span {
+  display: block;
+  font-size: 11px;
+  color: rgba(226, 236, 255, 0.85);
+}
+
+/* Slamming VISA APPROVED Stamp (Scene 10) */
+.p3x-visa-stamp-overlay {
+  position: absolute;
+  top: 22%;
+  right: 9%;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.9) rotate(-18deg);
+}
+
+.p3x-visa-stamp-overlay.is-stamped {
+  animation: p3xStampSlam 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+.p3x-visa-stamp-overlay.is-compact {
+  top: 16%;
+  right: 6%;
+}
+
+@keyframes p3xStampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-22deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-11deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+.p3x-visa-stamp-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 3px solid #22c55e;
+  outline: 2px dashed rgba(34, 197, 94, 0.85);
+  outline-offset: -7px;
+  background: rgba(6, 36, 18, 0.72);
+  backdrop-filter: blur(4px);
+  color: #4ade80;
+  box-shadow: 0 0 28px rgba(34, 197, 94, 0.45);
+}
+
+.p3x-visa-stamp-ring strong {
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.p3x-visa-stamp-ring span {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Boarding Pass Strip (Scene 11) */
+.p3x-boarding-pass {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #07224d;
+  box-shadow: 0 14px 32px rgba(4, 16, 40, 0.38);
+}
+
+.p3x-bp-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.p3x-bp-route {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.p3x-bp-route strong {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.p3x-bp-route small {
+  display: block;
+  font-size: 9px;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.p3x-bp-plane {
+  color: #f46d0a;
+}
+
+.p3x-bp-status {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #0a3e97;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* Flight Route Arc Overlay (Scene 12) */
+.p3x-route-overlay {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(6, 22, 52, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.p3x-route-svg {
+  width: 100%;
+  height: 58px;
+  display: block;
+}
+
+.p3x-route-draw {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.p3x-route-draw.is-active {
+  stroke-dashoffset: 0;
+}
+
+.p3x-route-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: rgba(226, 236, 255, 0.9);
+}
+
+/* Final Card Brand Overlay (Scene 13) */
+.p3x-final-card-overlay {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  padding: 9px 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #07224d;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.p3x-final-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ---------- Scroll Down Cue ---------- */
+.p3x-scroll-cue {
+  position: absolute;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(7, 29, 66, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  animation: p3xFloat 2s ease-in-out infinite;
+}
+
+@keyframes p3xFloat {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 5px);
+  }
+}
+
+/* ---------- Persistent Bottom Progress HUD ---------- */
+.p3x-progress-hud {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  width: min(760px, calc(100% - 36px));
+  padding: 10px 18px 12px;
+  border-radius: 18px;
+  background: rgba(6, 22, 52, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.p3x-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+}
+
+.p3x-prog-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+}
+
+.p3x-prog-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.p3x-prog-sep {
+  opacity: 0.45;
+}
+
+.p3x-prog-pct {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  color: #ff9c42;
+}
+
+.p3x-prog-track {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  margin-bottom: 10px;
+}
+
+.p3x-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f46d0a 0%, #ff8a1f 55%, #38bdf8 100%);
+  transition: width 0.2s linear;
+}
+
+.p3x-prog-plane {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(244, 109, 10, 0.9));
+  transition: left 0.2s linear;
+}
+
+.p3x-prog-dots {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 6px;
+}
+
+.p3x-prog-step {
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.p3x-prog-step.is-done {
+  background: rgba(56, 189, 248, 0.65);
+}
+
+.p3x-prog-step.is-active {
+  background: #f46d0a;
+  box-shadow: 0 0 10px rgba(244, 109, 10, 0.75);
+}
+
+/* ---------- Mobile & Reduced Motion Fallback ---------- */
+.p3x-mobile-page {
+  margin-top: 80px;
+  padding: 36px 16px 64px;
+  background: linear-gradient(180deg, #061836 0%, #0a2554 50%, #061836 100%);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+.p3x-mobile-hero {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 30px;
+}
+
+.p3x-mobile-logo {
+  height: 46px;
+  width: auto;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  margin-bottom: 16px;
+}
+
+.p3x-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff9c42;
+  margin-bottom: 8px;
+}
+
+.p3x-mobile-hero h1 {
+  margin: 0 0 10px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+.p3x-mobile-hero p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(226, 236, 255, 0.88);
+}
+
+.p3x-mobile-list {
+  display: grid;
+  gap: 20px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.p3x-mobile-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(8, 29, 66, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+}
+
+.p3x-mobile-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.p3x-mobile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p3x-mobile-step-num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.p3x-mobile-body {
+  padding: 18px;
+}
+
+.p3x-mobile-body h2 {
+  margin: 0 0 8px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.p3x-mobile-body p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(226, 236, 255, 0.88);
+}
+
+.p3x-mobile-tv-wrap {
+  margin-bottom: 14px;
+}
+
+.p3x-mobile-tv-wrap .p3x-tv-widget {
+  width: 100%;
+}
+
+/* ---------- Responsive Tweaks ---------- */
+@media (max-width: 1120px) {
+  .p3x-stage-grid {
+    grid-template-columns: 0.9fr 1.15fr;
+    gap: 24px;
+  }
+
+  .p3x-tv-widget {
+    width: 300px;
+  }
+}

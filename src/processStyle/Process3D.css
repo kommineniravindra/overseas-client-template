@@ -1,0 +1,598 @@
+/* Scoped styles strictly for /process — zero leaks to global CSS */
+
+.p3d-root {
+  margin-top: 100px;
+  font-family: "Poppins", sans-serif;
+  background: #04132e;
+  color: #f8fafc;
+}
+
+.p3d-root * {
+  box-sizing: border-box;
+}
+
+/* Intro Hero */
+.p3d-intro {
+  padding: 58px 24px 44px;
+  background: radial-gradient(ellipse at 50% 0%, #0e46a3 0%, #07224d 58%, #04132e 100%);
+  text-align: center;
+}
+
+.p3d-intro-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.p3d-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 212, 0, 0.36);
+  color: #ffd88a;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.p3d-intro-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.14;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.p3d-intro-title span {
+  background: linear-gradient(90deg, #ffba75 0%, #f46d0a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.p3d-intro-sub {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(226, 238, 255, 0.88);
+  margin: 0 auto 24px;
+  max-width: 640px;
+}
+
+.p3d-scroll-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #f46d0a 0%, #ff8a1f 100%);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(244, 109, 10, 0.36);
+  transition: transform 0.2s ease;
+}
+
+.p3d-scroll-cta:hover {
+  transform: translateY(-2px);
+}
+
+/* Scroll-Driven Track: Sticky 3D Canvas + Scrolling Cards */
+.p3d-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 28px;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.p3d-sticky-viewport {
+  position: sticky;
+  top: 112px;
+  height: calc(100vh - 130px);
+  min-height: 460px;
+  max-height: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p3d-canvas-shell {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #061a3b;
+  border: 1.5px solid rgba(148, 197, 255, 0.26);
+  box-shadow:
+    0 28px 60px rgba(0, 8, 24, 0.6),
+    0 0 38px color-mix(in srgb, var(--p3d-accent, #0a3e97) 26%, transparent);
+}
+
+/* Floating HUD inside 3D Viewport */
+.p3d-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.p3d-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(4, 19, 46, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.p3d-hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p3d-accent, #f46d0a);
+  box-shadow: 0 0 10px var(--p3d-accent, #f46d0a);
+}
+
+.p3d-hud-tag {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(4, 19, 46, 0.72);
+  border: 1px solid rgba(255, 212, 0, 0.35);
+  color: #ffd88a;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.p3d-hud-progress {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(4, 19, 46, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.p3d-hud-bar {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  margin-bottom: 7px;
+}
+
+.p3d-hud-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #f46d0a 100%);
+  transition: width 0.2s linear;
+}
+
+.p3d-hud-plane {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f46d0a;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px rgba(244, 109, 10, 0.75);
+}
+
+.p3d-hud-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(226, 238, 255, 0.78);
+}
+
+.p3d-hud-label strong {
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Quick Jump Dot Rail */
+.p3d-dot-rail {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 5px;
+}
+
+.p3d-rail-dot {
+  padding: 6px 0;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(226, 238, 255, 0.7);
+  font-family: "Montserrat", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.p3d-rail-dot.is-done {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+}
+
+.p3d-rail-dot.is-active {
+  background: var(--p3d-accent, #f46d0a);
+  border-color: var(--p3d-accent, #f46d0a);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* 3D HTML Labels inside Three.js Scenes */
+.p3d-globe-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(4, 19, 46, 0.88);
+  border: 1.5px solid #38bdf8;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.p3d-globe-tag.is-india {
+  background: #f46d0a;
+  border-color: #fde047;
+}
+
+.p3d-wall-sign {
+  padding: 5px 14px;
+  border-radius: 6px;
+  background: #07224d;
+  border: 1.5px solid #f46d0a;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.p3d-wall-sign.is-airport {
+  color: #ffd88a;
+  border-color: #ffd88a;
+}
+
+.p3d-exam-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Fallback Stage */
+.p3d-fallback-stage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  background: radial-gradient(circle, #0e3f8f 0%, #051636 100%);
+}
+
+.p3d-fallback-orb {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--p3d-accent, #f46d0a);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.p3d-fallback-stage h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.p3d-fallback-stage p {
+  color: #ffd3ad;
+  margin: 0;
+}
+
+/* Scrolling Story Step Panels */
+.p3d-steps-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.p3d-step-slot {
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.p3d-step-card {
+  width: 100%;
+  padding: 26px 24px;
+  border-radius: 20px;
+  background: rgba(11, 35, 76, 0.85);
+  border: 1px solid rgba(148, 197, 255, 0.2);
+  border-left: 4px solid var(--card-accent, #f46d0a);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 44px rgba(0, 8, 24, 0.42);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.p3d-step-slot.is-active .p3d-step-card {
+  background: rgba(15, 48, 104, 0.94);
+  border-color: var(--card-accent, #f46d0a);
+  box-shadow:
+    0 24px 52px rgba(0, 8, 24, 0.56),
+    0 0 28px color-mix(in srgb, var(--card-accent, #f46d0a) 26%, transparent);
+}
+
+.p3d-step-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.p3d-step-num {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--card-accent, #f46d0a);
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.p3d-step-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #ffd88a;
+}
+
+.p3d-step-card h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.p3d-step-card p {
+  font-size: 14.2px;
+  line-height: 1.62;
+  color: rgba(226, 238, 255, 0.88);
+  margin: 0 0 18px;
+}
+
+.p3d-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.p3d-step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f46d0a 0%, #ff8a1f 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.p3d-step-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 12.8px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Final CTA */
+.p3d-final-cta {
+  padding: 40px 24px 64px;
+  background: linear-gradient(180deg, #04132e 0%, #07224d 100%);
+}
+
+.p3d-final-card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 42px 32px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(10, 62, 151, 0.65) 0%, rgba(244, 109, 10, 0.24) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.p3d-final-kicker {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.24);
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  color: #86efac;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.p3d-final-card h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(24px, 3.6vw, 38px);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.p3d-final-card p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: rgba(226, 238, 255, 0.88);
+  max-width: 620px;
+  margin: 0 auto 24px;
+}
+
+.p3d-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.p3d-btn-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f46d0a 0%, #ff8a1f 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 26px rgba(244, 109, 10, 0.35);
+}
+
+.p3d-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.p3d-btn-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 960px) {
+  .p3d-track {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 0 14px 36px;
+  }
+
+  .p3d-sticky-viewport {
+    position: sticky;
+    top: 78px;
+    height: 46vh;
+    min-height: 310px;
+    max-height: 400px;
+    z-index: 8;
+  }
+
+  .p3d-step-slot {
+    min-height: 46vh;
+    padding: 12px 0;
+  }
+
+  .p3d-dot-rail {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .p3d-root {
+    margin-top: 70px;
+  }
+
+  .p3d-intro {
+    padding: 36px 16px 28px;
+  }
+
+  .p3d-hud-tag {
+    display: none;
+  }
+
+  .p3d-canvas-shell {
+    border-radius: 18px;
+  }
+
+  .p3d-step-card {
+    padding: 20px 18px;
+  }
+
+  .p3d-final-card {
+    padding: 28px 18px;
+  }
+}

@@ -147,7 +147,7 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col footer-quick-col">
             <h3 className="footer-col-title">Quick Links</h3>
             <ul className="footer-links">
               {QUICK_LINKS.map((item) => (
@@ -161,9 +161,9 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div className="footer-col">
+          <div className="footer-col footer-destinations-col">
             <h3 className="footer-col-title">Top Destinations</h3>
-            <ul className="footer-links">
+            <ul className="footer-links footer-links-2col">
               {DESTINATIONS.map((dest) => (
                 <li key={dest.label}>
                   <Link to={dest.to}>

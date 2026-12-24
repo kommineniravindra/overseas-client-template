@@ -17,6 +17,7 @@ import {
   Home,
   Layers,
   Calculator,
+  Route,
   Info,
   PhoneCall,
   MessageCircle,
@@ -93,6 +94,7 @@ const Navbar = () => {
 
   const isHomeActive = pathname === "/" || pathname === "/home";
   const isServicesActive = pathname.startsWith("/services");
+  const isProcessActive = pathname.startsWith("/process");
   const isToolsActive = pathname.startsWith("/tools");
   const isAboutActive = pathname.startsWith("/about");
   const isContactActive = pathname.startsWith("/contact");
@@ -109,8 +111,19 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   return (
-    <header className={`navbar-wrapper ${isScrolled ? "navbar-scrolled" : ""}`}>
+    <header
+      className={`navbar-wrapper ${isScrolled ? "navbar-scrolled" : ""} ${
+        mobileMenuOpen ? "navbar-menu-open" : ""
+      }`}
+    >
       {/* Top Bar */}
       <div className="navbar-top-bar">
         <div className="navbar-top-bar-marquee">
@@ -423,6 +436,18 @@ const Navbar = () => {
                   </li>
                 ))}
               </ul>
+            </li>
+            <li>
+              <Link
+                to="/process"
+                className={isProcessActive ? "navbar-link-active" : ""}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span className="navbar-link-icon" aria-hidden="true">
+                  <Route size={18} strokeWidth={2.2} />
+                </span>
+                <span>Process</span>
+              </Link>
             </li>
             <li>
               <Link
